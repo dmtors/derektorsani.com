@@ -247,3 +247,48 @@ a {
     width: 100%;
   }
 }
+
+#nav {
+    width: 30%;
+    position: fixed;
+
+    li {
+        list-style: none;
+        margin-bottom: 10px;
+    }
+
+    a {
+        color: $color-dark;
+        font-weight: normal;
+        border-bottom: 1px solid $color-dark;
+        &:hover {
+            border-bottom: 0;
+        }
+    }
+}
+
+#projects {
+    width: 50%;
+    padding-left: 30%;
+
+    li {
+        margin-bottom: 10px;
+    }
+
+    ul ul {
+        margin-left: 15px;
+    }
+
+    h1 {
+        font-size: 90px;
+        line-height: 1;
+    }
+
+    h3 {
+        font-size: 17px;
+    }
+
+    p {
+        font-size: 13px;
+    }
+}

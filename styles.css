@@ -228,4 +228,42 @@ a:active {
 .tldr stageshow-demo {
   display: block;
   width: 100%;
+}
+
+#nav {
+  width: 30%;
+  position: fixed;
+}
+#nav li {
+  list-style: none;
+  margin-bottom: 10px;
+}
+#nav a {
+  color: black;
+  font-weight: normal;
+  border-bottom: 1px solid black;
+}
+#nav a:hover {
+  border-bottom: 0;
+}
+
+#projects {
+  width: 50%;
+  padding-left: 30%;
+}
+#projects li {
+  margin-bottom: 10px;
+}
+#projects ul ul {
+  margin-left: 15px;
+}
+#projects h1 {
+  font-size: 90px;
+  line-height: 1;
+}
+#projects h3 {
+  font-size: 17px;
+}
+#projects p {
+  font-size: 13px;
 }/*# sourceMappingURL=styles.css.map */

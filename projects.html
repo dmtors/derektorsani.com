@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Akt:wght@400;600;900&family=Geist:wght@700;900&family=Google+Sans+Code:wght,MONO@400..500,1&family=Hanken+Grotesk:ital,wght@0,400;0,700;0,800;1,400&family=Old+Standard+TT:wght@400&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="stageshow-demos.css" />
+    <script>
+        // Play looping videos (former GIFs) only while on screen; this also defers their download.
+        document.addEventListener('DOMContentLoaded', () => {
+            const vids = document.querySelectorAll('video[data-lazy-video]');
+            if (!('IntersectionObserver' in window)) { vids.forEach(v => { v.preload = 'auto'; v.play().catch(() => {}); }); return; }
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) e.target.play().catch(() => {});
+                    else e.target.pause();
+                });
+            }, { rootMargin: '200px' });
+            vids.forEach(v => io.observe(v));
+        });
+    </script>
+    <script src="stageshow-demos.js" defer></script>
+    <title>DEREK TORSANI</title>
+</head>
+
+<body>
+    
+    <div id="nav">
+        <i class="font-spectral">from the desk of</i>
+        <h2>Derek<br> Torsani</h2>
+        <br>
+        <ul>
+            <li><a href="#native-app-feed">Native App Feed</a></li>
+            <li><a href="#design-system-component">Design System Component</a></li>
+            <li><a href="#interactive-synthesizer">Interactive Synthesizer</a></li>
+        </ul>
+    </div>
+
+    <div id="projects">
+        <div>
+            <br><br>
+            <h3 class="font-akt">Starting thoughts:</h3><br>
+            <ul>
+                <li><a href="https://doc.wikimedia.org/codex/latest/" target="_blank">Codex</a> - the design system for Wikimedia</li>
+                <ul>
+                    <li>I serve as the lead steward</li>
+                    <li>We operate under a federated governance model</li>
+                </ul>
+                <li><a href="https://www.mediawiki.org/wiki/Design/Interfaces_for_Human_Knowledge" target="_blank">Interfaces for Human Knowledge</a> - a visual design langauge for Wikipedia and beyond</li>
+                <ul>
+                    <li>I wrote and published Wikimedia's new visual design language</li>
+                    <li>I <a href="https://www.figma.com/design/i90e5bwEEPjhDvtI7teNh3/Codex-Lite--Visual-Design-Language-Testing-?node-id=1891-4420&t=GDOQEEI7fazqcFcO-1" target="_blank">designed (Figma)</a> and developed (CSS) all changes to multiple systems (Codex, OOUI, agentic) that are currently in progress of being implemented</li>
+                </ul>
+                <li>Wikipedia is an open-source project</li>
+                <ul>
+                    <li>Design and product decisions are made alongside many volunteers (our stakeholders) around the world</li>
+                    <li>Documenting our work publicly and engaging with the Community is crucial to the success of a project</li>
+                </ul>
+                <li>The ways we work are changing - idea -> high fidelity design -> agent-assisted prototype -> engineer collaboration</li>
+                <ul>
+                    <li>Sometimes we skip designing [in Figma] and jump straight to the prototype</li>
+                    <li>Lately, many projects are experiments only and start and end as a prototype</li>
+                </ul>
+            </ul>
+            <br><br><br><br>
+        </div>
+        <div id="native-app-feed">
+            <h1>Tailoring a <br>Wikipedia feed</h1><br><br>
+            <img src="img/wikipedia-ios-icon.webp" style="width: 200px;"/><br><br>
+            <p>Did you know Wikipedia has an app? 50M+ downloads on Android.</p><br><br>
+            <img src="img/explore-before.webp" style="width: 300px; border-radius: 16px;"/><br><br>
+            <p>But it lacks a reason for people to return daily and engage.</p><br><br>
+            <img src="img/explore-1.webp" style="width: 300px;"/><br><br>
+            <p>So I led the visual and interaction design for a new feed feature.</p><br><br>
+            <img src="img/explore-4.webp" style="width: 300px;"/><br><br>
+            <p>Meant to feel familiar, yet encyclopedic.</p><br><br>
+            <img src="img/explore-game.webp" style="width: 300px;"/><br><br>
+            <p>And playful, with native Wikipedia games embedded in the feed.</p><br><br>
+            <img src="img/explore-after.webp" style="width: 300px; border-radius: 16px;"/><br><br>
+            <p>Compromises were made, of course, but we found alignment to both Android and iOS operating system standards and our own visual design language.</p><br><br>
+            <img src="img/explore-onboarding.webp" style="width: 300px; border-radius: 16px;"/><br><br>
+            <p>We exceeded our goal of increasing daily engagement among logged out casual readers by 10%.</p><br><br>
+            <figure style="width: 300px;">
+                <stageshow-demo name="commonplace-explore"></stageshow-demo>
+            </figure><br><br>
+            <p>Following the release, I'm helping design patterns to introduce more multimedia content and social layers to connect casual readers to dedicated contributors.</p><br><br>
+            <video controls muted loop playsinline preload="none" role="img" data-lazy-video style="width: 300px;"><source src="img/explore-rabbit-hole.webm" type="video/webm"></video><br><br>
+            <p>Going down a rabbit hole is synonymous with Wikipedia. But currently the app doesn't make it clear and intuitive to return to your feed.</p><br><br>
+            <figure style="width: 300px;">
+                <stageshow-demo name="commonplace-article"></stageshow-demo>
+            </figure><br><br>
+            <p>And so I'm also taking the lead to help evolve the interaction and content design within an article, in order to make it easer to return to exploration with ease.</p><br><br>
+        <br><br><br><br>
+        <div id="design-system-component">
+            <h1 style="text-indent: -44px;">"But can cards <br>do this?!" <br>they asked</h1><br><br>
+            <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="100%" height="450" src="https://embed.figma.com/design/xfRLJzzRgTF29xHKiAcSbC/Card-component-2.0--Copy-?node-id=3401-2123&embed-host=share" allowfullscreen></iframe><br><br>
+            <p>Designers at Wikimedia needed new functionality from our design system's Card component. A working group organized a collection of use cases, both existing and new, from various teams.</p><br><br>
+            <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="100%" height="450" src="https://embed.figma.com/design/xfRLJzzRgTF29xHKiAcSbC/Card-component-2.0--Copy-?node-id=3401-2124&embed-host=share" allowfullscreen></iframe><br><br>
+            <p>After testing variations, some things made sense to only implement locally in a feature space. Others felt like logical updates to make to the core component.</p><br><br>
+            <img src="img/card-before.png" style="width: 500px; border-radius: 16px;"/><br><br>
+            <p>Before, Card held three slots: `title`, `description`, and `supporting-text`.</p><br><br>
+            <img src="img/card-before-code.png" style="width: 500px; border-radius: 16px;"/><br><br>
+            <p>And if engineers wanted to doing any futher customization, they had to do in a way that was not always consitent across implementations.</p><br><br>
+            <img src="img/card-after.png" style="width: 500px; border-radius: 16px;"/><br><br>
+            <p>I worked closely with designers, and as the lead steward of our design system, I engineered the updates directly into the Card component.</p><br><br>
+            <img src="img/card-after-code.png" style="width: 500px; border-radius: 16px;"/><br><br>
+            <p>After the updates, which added slots now for flexible header and footer content, we have seen a significant increase in Card component usages, and with less breaking.</p><br><br>
+            <a href="https://doc.wikimedia.org/codex/latest/components/demos/card.html" target="_blank">Check out the Card component</a>
+        </div>
+        <br><br><br><br>
+        <div id="interactive-synthesizer">
+            <h1>Playable, tactile, <br>and quirky web instrument</h1><br><br>
+            <img src="img/wiki-attr-logo.png" style="width: 50px;"/><br><br>
+            <p>Wikimedia has an attribution framework for content reuse, of which I maintain our <a href="https://attribution.wikimedia.org/" target="_blank">documentation</a>.</p><br><br>
+            <p>I thought, what if I built a web audio API based instrument using Wikipedia content. Where article signals, such as number of contributors, length of existence, etc. determined the type of waveform, filter, etc.</p><br><br>
+            <img src="img/mondrian-painting-1.jpg" style="width: 500px; border-radius: 16px;"/><br><br>
+            <p>And what if the "keys" for this synthesizer resembled Piet Mondrian's Composition in Red, Blue, and Yellow?</p><br><br>
+            <figure style="width: 300px;">
+                <stageshow-demo name="commonplace-mondrian"></stageshow-demo>
+            </figure><br><br>
+            <p>A different combination of articles creates not only a unique sound, but a unique "painting".</p><br><br>
+            <img src="img/mondrian-painting-2.jpg" style="width: 500px; border-radius: 16px;"/><br><br>
+            <p>But the design of play wasn't enough. What about Piet Mondrian's Broadway Boogie Woogie instead? More "keys". More dynamism.</p><br><br>
+            <p><a href="https://derektorsani.com/mondrian" target="_blank">So I tried that out.</a> (press the shapes in the "painting" to play, adjust sound and sequence settings as desired)</p><br><br>     
+            <p>It can come across clearly that something was built with an agent. So, being a Wikipedia based project, I leaned on the visual design language of <a href="https://www.mediawiki.org/wiki/Design/Interfaces_for_Human_Knowledge" target="_blank">Interfaces for Human Knowledge</a>.</p><br><br>
+            <a style="border: 0;" href="https://derektorsani.com/mondrian" target="_blank"><img src="img/mondrian-screenshot.webp" style="width: 100%; border-radius: 16px;"/></a><br><br>
+            <p>After refining the visual and interaction design, I've ended up with a web instrument that I personally can't get enough of.</p><br><br>
+            <p>It has been a helpful experiment to put to the test both the Wikimedia attribution framework and an agentic interpretation of both Wikimedia's design system and visual design language.</p><br><br>
+        </div>
+        <br><br><br><br>
+    </div>    
+
+</body>
+
+</html>
